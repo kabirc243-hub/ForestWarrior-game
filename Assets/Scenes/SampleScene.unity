@@ -532,6 +532,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: 9ba6fc2d2f1121a4fb8bb3c61cca9fec, type: 3}
   m_PrefabInstance: {fileID: 1260783964}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &618360774 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6228521035532802668, guid: 6328513cb6039bd4586b493e3f61525e, type: 3}
+  m_PrefabInstance: {fileID: 818437490}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &818437490
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -785,6 +790,8 @@ MonoBehaviour:
   runSpeed: 6
   jumpHeight: 1.5
   gravity: -20
+  waistSword: {fileID: 618360774}
+  handSword: {fileID: 1496835036}
   cameraTransform: {fileID: 330585546}
 --- !u!4 &1260783968 stripped
 Transform:
@@ -823,6 +830,11 @@ Transform:
   - {fileID: 818437491}
   m_Father: {fileID: 44393694}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1496835036 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6228521035532802668, guid: 6328513cb6039bd4586b493e3f61525e, type: 3}
+  m_PrefabInstance: {fileID: 1544950159}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1544950159
 PrefabInstance:
   m_ObjectHideFlags: 0
