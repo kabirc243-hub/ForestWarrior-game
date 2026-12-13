@@ -12,6 +12,10 @@ public class PlayerMovement : MonoBehaviour
     // Animation Variables
     private Animator animator;
     private bool isRunning;
+    private bool isSwordDrawn = false;
+    private bool isSwordBusy = false;
+    public GameObject waistSword;
+    public GameObject handSword;
 
     public Transform cameraTransform;
 
@@ -89,11 +93,6 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // Ground and jump
-        if (controller.isGrounded && velocity.y < 0)
-        {
-            velocity.y = -2f;
-        }
-
         if (controller.isGrounded &&
             Input.GetKeyDown(KeyCode.Space))
         {
@@ -101,13 +100,44 @@ public class PlayerMovement : MonoBehaviour
                 jumpHeight * -2f * gravity
             );
 
-            animator.SetTrigger("Jump");
+            if (isRunning)
+            {
+                animator.SetTrigger("RunningJump");
+            }
+            else
+            {
+                animator.SetTrigger("Jump");
+            }
+        }
+
+        // Draw or sheathe sword
+        if (Input.GetKeyDown(KeyCode.E) && !isSwordBusy)
+        {
+            isSwordBusy = true;
+
+            if (!isSwordDrawn)
+            {
+                animator.SetTrigger("DrawSword");
+                isSwordDrawn = true;
+            }
+            else
+            {
+                animator.SetTrigger("SheatheSword");
+                isSwordDrawn = false;
+            }
         }
 
         // Attack Animation
         if (Input.GetMouseButtonDown(0))
         {
-            animator.SetTrigger("Attack");
+            if (isSwordDrawn)
+            {
+                animator.SetTrigger("Attack");
+            }
+            else
+            {
+                animator.SetTrigger("Punch");
+            }
         }
 
         // Apply gravity
@@ -122,4 +152,22 @@ public class PlayerMovement : MonoBehaviour
         // Update grounded state after movement
         animator.SetBool("IsGrounded", controller.isGrounded);
     }
+
+    public void SwitchSwordToHand()
+        {
+            waistSword.SetActive(false);
+            handSword.SetActive(true);
+        }
+
+    public void SwitchSwordToWaist()
+    {
+        handSword.SetActive(false);
+        waistSword.SetActive(true);
+    }
+
+    public void FinishSwordAction()
+    {
+        isSwordBusy = false;
+    }
+
 }
